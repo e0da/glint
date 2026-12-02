@@ -114,3 +114,14 @@ The implementation target is Rust.
 ## License
 
 MIT
+
+## Local verification
+
+Run `scripts/verify-local` with mise and Python 3 available. Runs Rust formatting, Clippy, tests, release build and latency check, plus compatibility fixtures.
+The command checks a committed candidate in a disposable checkout and scans
+its Git history for secrets.
+
+After pushing the candidate, run
+`scripts/verify-local --publish-to e0da/glint --branch <branch>` to publish
+the receipt and the `verification` status for that exact head. Verify every
+head in the selected merge prefix.
